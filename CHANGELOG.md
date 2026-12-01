@@ -2,6 +2,11 @@
 
 All notable changes to **thomo.ART tA-Translator** are documented in this file.
 
+## [v1.6] – 2026-12-01
+### Updater Resilience & Static Asset Cache Fix
+- **Updater DNS & Network Retries (`updater.py`):** Added `_urlopen_with_retry()` with automatic backoff for transient DNS/network errors (such as `[Errno 11002] getaddrinfo failed`) during release checks and asset downloads, plus `_format_network_error()` for clear user-facing messages.
+- **No-Store Static Caching (`server.py`):** Added `Cache-Control: no-store` to static file responses (`/app.js`, `/index.html`, `/style.css`) so browsers never serve stale frontend code after an update.
+
 ## [v1.5] – 2026-12-01
 ### Periodic Background Update Checks
 - **Automatic Tray & Interval Checks (`web/app.js`):** Added a 30-minute background update check interval plus an automatic check when restoring the window from the system tray (`visibilitychange`), using the 30-minute cache in `updater.py`.

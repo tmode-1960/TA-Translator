@@ -110,6 +110,41 @@ def _pick_release_asset(assets: list[dict[str, Any]]) -> Optional[dict[str, Any]
     return None
 
 
+def _urlopen_with_retry(
+    req: urllib.request.Request,
+    timeout: float,
+    retries: int = 3,
+    delay: float = 1.2,
+):
+    """Open URL with retries on transient DNS/network errors (not HTTP errors)."""
+    last_exc: Optional[Exception] = None
+    for attempt in range(1, max(1, retries) + 1):
+        try:
+            return urllib.request.urlopen(req, timeout=timeout)
+        except urllib.error.HTTPError:
+            raise
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+            if attempt >= retries:
+                raise
+            time.sleep(delay * attempt)
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError("Unreachable")
+
+
+def _format_network_error(exc: Exception) -> str:
+    """Format network/DNS exceptions into a clear user-facing error message."""
+    raw = str(exc)
+    low = raw.lower()
+    if "getaddrinfo failed" in low or "11001" in low or "11002" in low:
+        return (
+            "DNS-/Verbindungsfehler zu GitHub (getaddrinfo failed). "
+            "Bitte Internetverbindung oder DNS prüfen und erneut versuchen."
+        )
+    return raw
+
+
 def check_for_updates(force: bool = False) -> dict[str, Any]:
     """Query GitHub Releases API for the latest release."""
     current_ver = _STATE["app_version"]
@@ -134,7 +169,7 @@ def check_for_updates(force: bool = False) -> dict[str, Any]:
     )
 
     try:
-        with urllib.request.urlopen(req, timeout=6) as resp:
+        with _urlopen_with_retry(req, timeout=6, retries=2, delay=0.8) as resp:
             raw = resp.read().decode("utf-8", errors="replace")
             data = json.loads(raw)
     except urllib.error.HTTPError as exc:
@@ -160,7 +195,7 @@ def check_for_updates(force: bool = False) -> dict[str, Any]:
             "is_frozen": is_frozen,
             "can_auto_install": False,
             "releases_url": GITHUB_RELEASES_URL,
-            "error": str(exc),
+            "error": _format_network_error(exc),
         }
 
     tag_name = str(data.get("tag_name") or "").strip()
@@ -264,7 +299,7 @@ def _run_install_worker(info: dict[str, Any]) -> None:
             headers={"User-Agent": f"tA-Translator/{_STATE['app_version']}"},
             method="GET",
         )
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with _urlopen_with_retry(req, timeout=60, retries=3, delay=1.5) as resp:
             final_url = resp.geturl() or download_url
             if not _is_allowed_download_url(final_url):
                 raise RuntimeError("Untrusted redirect target for update download.")
@@ -406,7 +441,7 @@ def _run_install_worker(info: dict[str, Any]) -> None:
             status="error",
             progress=0,
             message="Update fehlgeschlagen.",
-            error=str(exc),
+            error=_format_network_error(exc),
         )
         try:
             shutil.rmtree(staging_dir, ignore_errors=True)

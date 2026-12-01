@@ -74,6 +74,8 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
 
 ## 📝 Recent Changes (Changelog)
 
+* **v1.6:**
+  * **Updater Resilience & Cache Fix (`updater.py`, `server.py`):** Added automatic retries for transient DNS/network errors (`getaddrinfo failed` / `Errno 11002`) during update checks and downloads, cleaner error messages, and `Cache-Control: no-store` for static web assets so stale `app.js` files are never cached across updates.
 * **v1.5:**
   * **Periodic Background Update Checks (`web/app.js`):** Added automatic 30-minute background update checks plus a check when restoring the window from the system tray (`visibilitychange`), respecting the 30-minute server cache.
 * **v1.4:**
@@ -82,10 +84,11 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
   * **GitHub Issue Templates (`.github/ISSUE_TEMPLATE/`, `README.md`):** Added structured `feature_request.yml` and `bug_report.yml` forms and linked them directly in `README.md` matching `tA-Studio-Cockpit`.
 * **v1.2:**
   * **Collapsible Changelog History (`README.md`):** Limited visible changelog entries to the 5 most recent releases and moved older versions into a collapsible `<details>` section matching `tA-Studio-Cockpit`.
+<details>
+<summary>Older releases (v0.6 – v1.1)</summary>
+
 * **v1.1:**
   * **StudioCockpit-Style Update Modal (`web/index.html`, `web/style.css`, `web/app.js`):** Replaced the inline settings update controls with a dedicated GitHub Update Modal (version comparison pills, formatted HTML release notes, percentage progress bar, and resilient restart handling), clickable version badge, and pulsing `⬆️ vX.Y` header badge.
-<details>
-<summary>Older releases (v0.6 – v1.0)</summary>
 
 * **v1.0:**
   * **README Feedback Links (`README.md`):** Removed GitHub Discussions links and kept direct Issue links.
