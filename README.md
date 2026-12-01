@@ -1,8 +1,8 @@
-# thomo.ART tA-Translator (v0.9)
+# thomo.ART tA-Translator (v1.0)
 
 A compact Windows desktop and tray translator in the signature **thomo.ART** Studio UI design (`tA-Studio-Cockpit`, `tA-VideoMaker`, `tA-MusicMaker`) — powered by Google Translate (no API key required) with direct hotkey integration for **Discord**, browsers, and desktop apps.
 
-> **💬 Feedback & Community:** Have an idea, question, or bug report? Join **[GitHub Discussions](https://github.com/tmode-1960/TA-Translator/discussions)** or open an **[Issue](https://github.com/tmode-1960/TA-Translator/issues/new/choose)** — user feedback directly shapes new features!
+> **💬 Feedback & Support:** Have an idea, question, or bug report? Open an **[Issue](https://github.com/tmode-1960/TA-Translator/issues/new/choose)** — user feedback directly shapes new features!
 
 ---
 
@@ -74,6 +74,8 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
 
 ## 📝 Recent Changes (Changelog)
 
+* **v1.0:**
+  * **README Feedback Links (`README.md`):** Removed GitHub Discussions links and kept direct Issue links.
 * **v0.9:**
   * **English Documentation (`README.md`, `CHANGELOG.md`):** Translated `README.md` and `CHANGELOG.md` completely into English, matching `tA-Studio-Cockpit`.
 * **v0.8:**
@@ -92,7 +94,6 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
 
 tA-Translator is actively maintained — your feedback, workflow ideas, and bug reports help decide what gets built next!
 
-* **💡 Ideas & Questions:** Start a thread in **[GitHub Discussions](https://github.com/tmode-1960/TA-Translator/discussions)**.
 * **✨ Feature Requests & 🐛 Bug Reports:** Open an **[Issue](https://github.com/tmode-1960/TA-Translator/issues/new/choose)**.
 
 ---

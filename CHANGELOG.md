@@ -2,6 +2,10 @@
 
 All notable changes to **thomo.ART tA-Translator** are documented in this file.
 
+## [v1.0] – 2026-12-01
+### README Feedback Links
+- **`README.md`:** Removed GitHub Discussions links and pointed feedback & bug reports directly to GitHub Issues.
+
 ## [v0.9] – 2026-12-01
 ### English Documentation
 - **`README.md` & `CHANGELOG.md`:** Translated the full GitHub documentation and changelog into English to match `tA-Studio-Cockpit`.
