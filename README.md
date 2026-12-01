@@ -1,4 +1,4 @@
-# thomo.ART tA-Translator (v1.3)
+# thomo.ART tA-Translator (v1.4)
 
 A compact Windows desktop and tray translator in the signature **thomo.ART** Studio UI design (`tA-Studio-Cockpit`, `tA-VideoMaker`, `tA-MusicMaker`) — powered by Google Translate (no API key required) with direct hotkey integration for **Discord**, browsers, and desktop apps.
 
@@ -74,6 +74,8 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
 
 ## 📝 Recent Changes (Changelog)
 
+* **v1.4:**
+  * **Version Placeholder Fix (`web/app.js`):** Extended `t(key, vars)` to interpolate `{...}` placeholders (such as `{ver}`) so update status labels and modal version pills display actual version numbers instead of literal `v{ver}`.
 * **v1.3:**
   * **GitHub Issue Templates (`.github/ISSUE_TEMPLATE/`, `README.md`):** Added structured `feature_request.yml` and `bug_report.yml` forms and linked them directly in `README.md` matching `tA-Studio-Cockpit`.
 * **v1.2:**
@@ -82,11 +84,11 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
   * **StudioCockpit-Style Update Modal (`web/index.html`, `web/style.css`, `web/app.js`):** Replaced the inline settings update controls with a dedicated GitHub Update Modal (version comparison pills, formatted HTML release notes, percentage progress bar, and resilient restart handling), clickable version badge, and pulsing `⬆️ vX.Y` header badge.
 * **v1.0:**
   * **README Feedback Links (`README.md`):** Removed GitHub Discussions links and kept direct Issue links.
+<details>
+<summary>Older releases (v0.6 – v0.9)</summary>
+
 * **v0.9:**
   * **English Documentation (`README.md`, `CHANGELOG.md`):** Translated `README.md` and `CHANGELOG.md` completely into English, matching `tA-Studio-Cockpit`.
-<details>
-<summary>Older releases (v0.6 – v0.8)</summary>
-
 * **v0.8:**
   * **Documentation & Screenshot (`README.md`, `CHANGELOG.md`, `assets/tA-Translator.png`):** Aligned `README.md` structure with `tA-Studio-Cockpit` (including app screenshot, security/privacy notes, GPL-3.0 copyright footer, and linked `CHANGELOG.md`).
 * **v0.7:**

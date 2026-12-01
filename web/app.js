@@ -260,9 +260,15 @@
     lastHistoryHash: "",
   };
 
-  function t(key) {
+  function t(key, vars = null) {
     const dict = I18N[state.uiLang] || I18N.de;
-    return dict[key] ?? I18N.de[key] ?? key;
+    let str = dict[key] ?? I18N.de[key] ?? key;
+    if (vars && typeof vars === "object") {
+      for (const [k, v] of Object.entries(vars)) {
+        str = str.replaceAll(`{${k}}`, String(v ?? ""));
+      }
+    }
+    return str;
   }
 
   function applyLanguage(lang) {

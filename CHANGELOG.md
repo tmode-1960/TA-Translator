@@ -2,6 +2,10 @@
 
 All notable changes to **thomo.ART tA-Translator** are documented in this file.
 
+## [v1.4] – 2026-12-01
+### Version Placeholder Fix
+- **i18n Template Interpolation (`web/app.js`):** Extended `t(key, vars)` to replace `{...}` placeholders so update status texts and modal version pills show actual version numbers instead of `v{ver}`.
+
 ## [v1.3] – 2026-12-01
 ### GitHub Issue Templates
 - **Issue Chooser Forms (`.github/ISSUE_TEMPLATE/feature_request.yml`, `.github/ISSUE_TEMPLATE/bug_report.yml`, `README.md`):** Added structured Feature Request and Bug Report templates tailored to `tA-Translator` and linked them directly in `README.md`.
