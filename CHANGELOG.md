@@ -2,6 +2,10 @@
 
 All notable changes to **thomo.ART tA-Translator** are documented in this file.
 
+## [v1.2] – 2026-12-01
+### Collapsible Changelog History
+- **`README.md`:** Limited visible `Recent Changes (Changelog)` entries to the 5 most recent versions (`v1.2`–`v0.8`) and moved older entries (`v0.6`–`v0.7`) into the collapsible `<details>` block matching `tA-Studio-Cockpit`.
+
 ## [v1.1] – 2026-12-01
 ### StudioCockpit-Style GitHub Update Modal & Header Badges
 - **Dedicated Update Modal (`web/index.html`, `web/style.css`, `web/app.js`):** Added a standalone GitHub Update Modal matching `tA-Studio-Cockpit` with version comparison pills (`Current` → `New`), XSS-safe formatted release notes, percentage progress bar, and resilient disconnect/restart polling.

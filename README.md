@@ -1,4 +1,4 @@
-# thomo.ART tA-Translator (v1.1)
+# thomo.ART tA-Translator (v1.2)
 
 A compact Windows desktop and tray translator in the signature **thomo.ART** Studio UI design (`tA-Studio-Cockpit`, `tA-VideoMaker`, `tA-MusicMaker`) — powered by Google Translate (no API key required) with direct hotkey integration for **Discord**, browsers, and desktop apps.
 
@@ -74,6 +74,8 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
 
 ## 📝 Recent Changes (Changelog)
 
+* **v1.2:**
+  * **Collapsible Changelog History (`README.md`):** Limited visible changelog entries to the 5 most recent releases and moved older versions into a collapsible `<details>` section matching `tA-Studio-Cockpit`.
 * **v1.1:**
   * **StudioCockpit-Style Update Modal (`web/index.html`, `web/style.css`, `web/app.js`):** Replaced the inline settings update controls with a dedicated GitHub Update Modal (version comparison pills, formatted HTML release notes, percentage progress bar, and resilient restart handling), clickable version badge, and pulsing `⬆️ vX.Y` header badge.
 * **v1.0:**
@@ -82,11 +84,16 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
   * **English Documentation (`README.md`, `CHANGELOG.md`):** Translated `README.md` and `CHANGELOG.md` completely into English, matching `tA-Studio-Cockpit`.
 * **v0.8:**
   * **Documentation & Screenshot (`README.md`, `CHANGELOG.md`, `assets/tA-Translator.png`):** Aligned `README.md` structure with `tA-Studio-Cockpit` (including app screenshot, security/privacy notes, GPL-3.0 copyright footer, and linked `CHANGELOG.md`).
+<details>
+<summary>Older releases (v0.6 – v0.7)</summary>
+
 * **v0.7:**
   * **GitHub Auto-Updater (`updater.py`, `server.py`, `web/`):** Added automatic release checking against `tmode-1960/TA-Translator`, header update badge, and 1-click download, install, and restart for `tA-Translator.exe`.
   * **GitHub Actions Release Pipeline (`.github/workflows/release.yml`, `build_app.bat`):** Automated Windows `.exe` builds on `v*` tags, added `--nopause` support to `build_app.bat`, `LICENSE` (GPL-3.0), and expanded documentation.
 * **v0.6:**
   * **Initial Release (`server.py`, `translator.py`, `win_input.py`, `popup.py`, `web/`):** Smart Hotkey (`Ctrl+Alt+T`), dark-theme cursor popup, manual translator, in-memory history, system tray, Windows autostart (`--tray`), and single-instance protection.
+
+</details>
 
 👉 Detailed release notes: [CHANGELOG.md](CHANGELOG.md)
 
