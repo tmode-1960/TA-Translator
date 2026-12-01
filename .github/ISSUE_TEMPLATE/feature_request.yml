@@ -1,0 +1,43 @@
+name: Feature Request
+description: Suggest an idea, workflow, or improvement for thomo.ART tA-Translator
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area / Bereich
+      description: Which part of tA-Translator does your idea belong to?
+      options:
+        - Smart Hotkey / Inline Translation
+        - Cursor Popup
+        - Manual Translator
+        - System Tray / Autostart
+        - GitHub Auto-Updater
+        - UI / Settings / General
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary / Zusammenfassung
+      description: A clear and concise description of the feature or improvement you'd like to see.
+    validations:
+      required: true
+
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use Case / Anwendungsfall
+      description: How would this help your workflow or what problem does it solve?
+    validations:
+      required: false
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution / Vorschlag (optional)
+      description: Any concrete ideas on how it could work.
+    validations:
+      required: false

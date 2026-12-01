@@ -1,4 +1,4 @@
-# thomo.ART tA-Translator (v1.2)
+# thomo.ART tA-Translator (v1.3)
 
 A compact Windows desktop and tray translator in the signature **thomo.ART** Studio UI design (`tA-Studio-Cockpit`, `tA-VideoMaker`, `tA-MusicMaker`) — powered by Google Translate (no API key required) with direct hotkey integration for **Discord**, browsers, and desktop apps.
 
@@ -74,6 +74,8 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
 
 ## 📝 Recent Changes (Changelog)
 
+* **v1.3:**
+  * **GitHub Issue Templates (`.github/ISSUE_TEMPLATE/`, `README.md`):** Added structured `feature_request.yml` and `bug_report.yml` forms and linked them directly in `README.md` matching `tA-Studio-Cockpit`.
 * **v1.2:**
   * **Collapsible Changelog History (`README.md`):** Limited visible changelog entries to the 5 most recent releases and moved older versions into a collapsible `<details>` section matching `tA-Studio-Cockpit`.
 * **v1.1:**
@@ -82,11 +84,11 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
   * **README Feedback Links (`README.md`):** Removed GitHub Discussions links and kept direct Issue links.
 * **v0.9:**
   * **English Documentation (`README.md`, `CHANGELOG.md`):** Translated `README.md` and `CHANGELOG.md` completely into English, matching `tA-Studio-Cockpit`.
+<details>
+<summary>Older releases (v0.6 – v0.8)</summary>
+
 * **v0.8:**
   * **Documentation & Screenshot (`README.md`, `CHANGELOG.md`, `assets/tA-Translator.png`):** Aligned `README.md` structure with `tA-Studio-Cockpit` (including app screenshot, security/privacy notes, GPL-3.0 copyright footer, and linked `CHANGELOG.md`).
-<details>
-<summary>Older releases (v0.6 – v0.7)</summary>
-
 * **v0.7:**
   * **GitHub Auto-Updater (`updater.py`, `server.py`, `web/`):** Added automatic release checking against `tmode-1960/TA-Translator`, header update badge, and 1-click download, install, and restart for `tA-Translator.exe`.
   * **GitHub Actions Release Pipeline (`.github/workflows/release.yml`, `build_app.bat`):** Automated Windows `.exe` builds on `v*` tags, added `--nopause` support to `build_app.bat`, `LICENSE` (GPL-3.0), and expanded documentation.
@@ -103,7 +105,8 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
 
 tA-Translator is actively maintained — your feedback, workflow ideas, and bug reports help decide what gets built next!
 
-* **✨ Feature Requests & 🐛 Bug Reports:** Open an **[Issue](https://github.com/tmode-1960/TA-Translator/issues/new/choose)**.
+* **✨ Feature Requests:** Have a concrete feature or improvement in mind? Open a **[Feature Request](https://github.com/tmode-1960/TA-Translator/issues/new?template=feature_request.yml)**.
+* **🐛 Bug Reports:** Found a bug or unexpected behavior? Submit a **[Bug Report](https://github.com/tmode-1960/TA-Translator/issues/new?template=bug_report.yml)**.
 
 ---
 

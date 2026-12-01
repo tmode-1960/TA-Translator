@@ -2,6 +2,10 @@
 
 All notable changes to **thomo.ART tA-Translator** are documented in this file.
 
+## [v1.3] – 2026-12-01
+### GitHub Issue Templates
+- **Issue Chooser Forms (`.github/ISSUE_TEMPLATE/feature_request.yml`, `.github/ISSUE_TEMPLATE/bug_report.yml`, `README.md`):** Added structured Feature Request and Bug Report templates tailored to `tA-Translator` and linked them directly in `README.md`.
+
 ## [v1.2] – 2026-12-01
 ### Collapsible Changelog History
 - **`README.md`:** Limited visible `Recent Changes (Changelog)` entries to the 5 most recent versions (`v1.2`–`v0.8`) and moved older entries (`v0.6`–`v0.7`) into the collapsible `<details>` block matching `tA-Studio-Cockpit`.

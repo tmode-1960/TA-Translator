@@ -1,0 +1,61 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in thomo.ART tA-Translator
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: tA-Translator Version
+      description: Which version are you running? (e.g. `v1.2`, `tA-Translator.exe`, or Python source)
+      placeholder: "v1.2 (tA-Translator.exe)"
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows Version / Build
+      description: e.g. Windows 11 24H2, Windows 10 22H2
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: false
+
+  - type: input
+    id: target_app
+    attributes:
+      label: Target Application / Ziel-App (if applicable)
+      description: Where did the issue occur? (e.g. Discord, Chrome, Firefox, Notepad, Desktop UI)
+      placeholder: "Discord"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area / Bereich
+      options:
+        - Smart Hotkey / Inline Translation
+        - Cursor Popup
+        - Manual Translator
+        - System Tray / Autostart
+        - GitHub Auto-Updater
+        - UI / Settings / General
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description / Beschreibung
+      description: What happened vs. what did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / Schritte zum Nachstellen
+      description: How can we reproduce the issue?
+    validations:
+      required: false
