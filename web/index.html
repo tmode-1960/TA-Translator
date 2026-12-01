@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>thomo.ART tA-Translator v1.0</title>
+  <title>thomo.ART tA-Translator v1.1</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -13,8 +13,8 @@
       <span class="logo">🌐</span>
       <span class="brand-thomo">thomo.ART</span>
       <b class="brand-title">tA-Translator</b>
-      <span class="brand-badge" id="brandVersion">v1.0</span>
-      <button type="button" class="update-badge" id="btnHeaderUpdate" hidden title="Update verfügbar">⬆️ Update</button>
+      <span class="brand-badge brand-badge-clickable" id="brandVersion" title="Klicken, um auf GitHub nach Updates zu suchen" data-i18n-title="brand_version_title">v1.0</span>
+      <button type="button" class="brand-badge brand-badge-update" id="btnUpdateBadge" hidden title="Neues Update verfügbar – klicken für Details" data-i18n-title="update_badge_title">⬆️ Update</button>
     </div>
 
     <div class="spacer"></div>
@@ -163,11 +163,6 @@
           </div>
           <div class="update-actions">
             <button type="button" class="btn-mini" id="btnCheckUpdate" data-i18n="btn_check_update">Nach Updates suchen</button>
-            <button type="button" class="btn-primary btn-sm" id="btnInstallUpdate" hidden data-i18n="btn_install_update">Update installieren &amp; neu starten</button>
-            <a class="btn-mini update-link" id="lnkReleaseUrl" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="btn_open_release">Release öffnen ↗</a>
-          </div>
-          <div class="update-progress-wrap" id="updateProgressWrap" hidden>
-            <div class="update-progress-bar" id="updateProgressBar"></div>
           </div>
         </div>
       </div>
@@ -189,6 +184,50 @@
       <div class="modal-footer">
         <span class="help-tip" data-i18n="help_footer_tip">Tipp: Im Menü ⚙️ kannst du jederzeit zwischen Deutsch &amp; Englisch wechseln.</span>
         <button type="button" class="btn-primary" id="btnHelpDone" data-i18n="btn_help_done">Verstanden</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Update Modal -->
+  <div class="modal-overlay" id="updateModal" hidden>
+    <div class="modal-card update-modal-card">
+      <div class="modal-header">
+        <span class="modal-title" style="display:flex;align-items:center;gap:8px;">
+          <span>⬆️</span>
+          <span id="updateModalTitle" data-i18n="update_modal_title">Update verfügbar</span>
+        </span>
+        <button type="button" class="btn-mini" id="btnCloseUpdateModal" title="Schließen" data-i18n-title="btn_close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="update-version-row">
+          <span class="update-ver-pill" id="updateCurrentVer">—</span>
+          <span class="update-ver-arrow">→</span>
+          <span class="update-ver-pill update-ver-pill--new" id="updateNewVer">—</span>
+        </div>
+        <p class="update-question" id="updateQuestionText" data-i18n="update_question">
+          Eine neue Version ist auf GitHub verfügbar. Möchtest du das Update jetzt herunterladen und installieren?
+        </p>
+        <div id="updateNotesWrap" hidden>
+          <div class="update-notes-label" data-i18n="update_release_notes">Versionshinweise</div>
+          <div id="updateNotesText" class="update-notes-box"></div>
+        </div>
+        <div class="update-source-hint" id="updateSourceHint" hidden data-i18n-html="update_source_hint_html">
+          Hinweis: Die automatische 1-Klick-Installation ist nur in der kompilierten <code>tA-Translator.exe</code> verfügbar. Du kannst das Release direkt auf GitHub öffnen.
+        </div>
+        <div id="updateProgressWrap" hidden>
+          <div class="update-progress-meta">
+            <span id="updateProgressText" data-i18n="update_downloading">Update wird heruntergeladen…</span>
+            <span id="updateProgressPct">0%</span>
+          </div>
+          <div class="update-progress-track">
+            <div class="update-progress-fill" id="updateProgressFill" style="width:0%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer update-modal-footer">
+        <button type="button" class="btn-action" id="btnDismissUpdate" data-i18n="update_btn_later">Später</button>
+        <a class="btn-action update-link" id="btnOpenReleaseUrl" href="https://github.com/tmode-1960/TA-Translator/releases" target="_blank" rel="noopener noreferrer" data-i18n="update_btn_github">Auf GitHub öffnen</a>
+        <button type="button" class="btn-primary" id="btnInstallUpdate" data-i18n="update_btn_install">⬇️ Jetzt installieren</button>
       </div>
     </div>
   </div>

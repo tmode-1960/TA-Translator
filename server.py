@@ -45,7 +45,7 @@ from win_input import (
     set_clipboard_text,
 )
 
-APP_VERSION = "1.0"
+APP_VERSION = "1.1"
 APP_TITLE = f"thomo.ART tA-Translator v{APP_VERSION}"
 MUTEX_NAME = "Local\\tA-Translator-SingleInstance"
 

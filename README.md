@@ -1,4 +1,4 @@
-# thomo.ART tA-Translator (v1.0)
+# thomo.ART tA-Translator (v1.1)
 
 A compact Windows desktop and tray translator in the signature **thomo.ART** Studio UI design (`tA-Studio-Cockpit`, `tA-VideoMaker`, `tA-MusicMaker`) — powered by Google Translate (no API key required) with direct hotkey integration for **Discord**, browsers, and desktop apps.
 
@@ -74,6 +74,8 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
 
 ## 📝 Recent Changes (Changelog)
 
+* **v1.1:**
+  * **StudioCockpit-Style Update Modal (`web/index.html`, `web/style.css`, `web/app.js`):** Replaced the inline settings update controls with a dedicated GitHub Update Modal (version comparison pills, formatted HTML release notes, percentage progress bar, and resilient restart handling), clickable version badge, and pulsing `⬆️ vX.Y` header badge.
 * **v1.0:**
   * **README Feedback Links (`README.md`):** Removed GitHub Discussions links and kept direct Issue links.
 * **v0.9:**

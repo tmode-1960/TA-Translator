@@ -109,8 +109,23 @@
       update_available: "Neue Version v{ver} verfügbar!",
       update_error: "Prüfung fehlgeschlagen",
       btn_check_update: "Nach Updates suchen",
-      btn_install_update: "Update installieren & neu starten",
-      btn_open_release: "Release öffnen ↗",
+      brand_version_title: "Klicken, um auf GitHub nach Updates zu suchen",
+      update_badge_title: "Neues Update verfügbar – klicken für Details",
+      update_modal_title: "Update verfügbar",
+      update_current_ver: "Aktuell: v{ver}",
+      update_new_ver: "Neu: v{ver}",
+      update_question: "Eine neue Version ist auf GitHub verfügbar. Möchtest du das Update jetzt herunterladen und installieren?",
+      update_release_notes: "Versionshinweise",
+      update_source_hint_html: "Hinweis: Die automatische 1-Klick-Installation ist nur in der kompilierten <code>tA-Translator.exe</code> verfügbar. Du kannst das Release direkt auf GitHub öffnen.",
+      update_downloading: "Update wird heruntergeladen…",
+      update_starting_download: "Starte Download…",
+      update_installing: "Installiere…",
+      update_restarting: "Update wird installiert – App startet neu…",
+      update_connection_lost: "Verbindung zum Server verloren.",
+      update_start_failed: "Installation konnte nicht gestartet werden.",
+      update_btn_later: "Später",
+      update_btn_github: "Auf GitHub öffnen",
+      update_btn_install: "⬇️ Jetzt installieren",
     },
     en: {
       toggle_active_title: "Pause or enable global hotkey",
@@ -217,8 +232,23 @@
       update_available: "New version v{ver} available!",
       update_error: "Check failed",
       btn_check_update: "Check for updates",
-      btn_install_update: "Update & Restart",
-      btn_open_release: "Open release ↗",
+      brand_version_title: "Click to check for updates on GitHub",
+      update_badge_title: "New update available – click for details",
+      update_modal_title: "Update Available",
+      update_current_ver: "Current: v{ver}",
+      update_new_ver: "New: v{ver}",
+      update_question: "A new version is available on GitHub. Would you like to download and install it now?",
+      update_release_notes: "Release Notes",
+      update_source_hint_html: "Note: 1-click auto-install is only available in the compiled <code>tA-Translator.exe</code>. You can open the release directly on GitHub.",
+      update_downloading: "Downloading update…",
+      update_starting_download: "Starting download…",
+      update_installing: "Installing…",
+      update_restarting: "Installing update – app is restarting…",
+      update_connection_lost: "Lost connection to server.",
+      update_start_failed: "Could not start installation.",
+      update_btn_later: "Later",
+      update_btn_github: "Open on GitHub",
+      update_btn_install: "⬇️ Install now",
     },
   };
 
@@ -800,7 +830,8 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (!$("helpModal").hidden) closeHelpModal();
+        if (!$("updateModal").hidden && !$("btnInstallUpdate").disabled) closeUpdateModal(true);
+        else if (!$("helpModal").hidden) closeHelpModal();
         else if (!$("settingsModal").hidden) closeSettingsModal();
       }
     });
@@ -834,48 +865,151 @@
     $("btnMinimizeTray").addEventListener("click", () => api("/api/window/minimize_tray", {}));
     $("btnQuitApp").addEventListener("click", () => api("/api/app/quit", {}));
 
-    $("btnHeaderUpdate").addEventListener("click", openSettingsModal);
+    $("brandVersion").addEventListener("click", () => checkForUpdates(true));
+    $("btnUpdateBadge").addEventListener("click", () => {
+      if (_latestUpdateInfo) openUpdateModal(_latestUpdateInfo);
+      else checkForUpdates(true);
+    });
     $("btnCheckUpdate").addEventListener("click", () => checkForUpdates(true));
+    $("btnCloseUpdateModal").addEventListener("click", () => closeUpdateModal(true));
+    $("btnDismissUpdate").addEventListener("click", () => closeUpdateModal(true));
+    $("updateModal").addEventListener("click", (e) => {
+      if (e.target === $("updateModal") && !$("btnInstallUpdate").disabled) {
+        closeUpdateModal(true);
+      }
+    });
     $("btnInstallUpdate").addEventListener("click", startUpdateInstall);
   }
 
+  let _latestUpdateInfo = null;
   let _updatePollTimer = null;
+  let _consecutivePollErrors = 0;
+  let _lastPollStatus = "";
+
+  function formatReleaseNotesHtml(md) {
+    const esc = (s) => String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+    const inline = (s) => esc(s)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+    const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+    const out = [];
+    let inList = false;
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) {
+        if (inList) { out.push("</ul>"); inList = false; }
+        continue;
+      }
+      const hMatch = line.match(/^(#{1,4})\s+(.*)$/);
+      if (hMatch) {
+        if (inList) { out.push("</ul>"); inList = false; }
+        const tag = hMatch[1].length <= 3 ? "h3" : "h4";
+        out.push(`<${tag}>${inline(hMatch[2])}</${tag}>`);
+        continue;
+      }
+      const bqMatch = line.match(/^>\s?(.*)$/);
+      if (bqMatch) {
+        if (inList) { out.push("</ul>"); inList = false; }
+        out.push(`<blockquote>${inline(bqMatch[1])}</blockquote>`);
+        continue;
+      }
+      const liMatch = line.match(/^[-*]\s+(.*)$/);
+      if (liMatch) {
+        if (!inList) { out.push("<ul>"); inList = true; }
+        out.push(`<li>${inline(liMatch[1])}</li>`);
+        continue;
+      }
+      if (inList) { out.push("</ul>"); inList = false; }
+      out.push(`<p>${inline(line)}</p>`);
+    }
+    if (inList) out.push("</ul>");
+    return out.join("");
+  }
+
+  function updateUpdateVersionLabels() {
+    if (!_latestUpdateInfo) return;
+    $("updateCurrentVer").textContent = t("update_current_ver", { ver: _latestUpdateInfo.current_version || "?" });
+    $("updateNewVer").textContent = t("update_new_ver", { ver: _latestUpdateInfo.latest_version || "?" });
+  }
+
+  function openUpdateModal(info) {
+    if (!info) return;
+    _latestUpdateInfo = info;
+    updateUpdateVersionLabels();
+    $("btnOpenReleaseUrl").href = info.release_url || info.releases_url || "https://github.com/tmode-1960/TA-Translator/releases";
+
+    const notesWrap = $("updateNotesWrap");
+    const notesText = $("updateNotesText");
+    if (info.release_notes) {
+      notesText.innerHTML = formatReleaseNotesHtml(info.release_notes);
+      notesWrap.hidden = false;
+    } else {
+      notesWrap.hidden = true;
+    }
+
+    const canAuto = Boolean(info.can_auto_install);
+    const btnInstall = $("btnInstallUpdate");
+    btnInstall.hidden = !canAuto;
+    btnInstall.disabled = false;
+    $("updateSourceHint").hidden = canAuto;
+    $("updateProgressWrap").hidden = true;
+    $("btnDismissUpdate").disabled = false;
+    $("updateModal").hidden = false;
+  }
+
+  function closeUpdateModal(rememberDismiss = false) {
+    if (_updatePollTimer) {
+      clearInterval(_updatePollTimer);
+      _updatePollTimer = null;
+    }
+    if (rememberDismiss && _latestUpdateInfo && _latestUpdateInfo.latest_version) {
+      try {
+        sessionStorage.setItem("tATranslator.dismissedUpdate", _latestUpdateInfo.latest_version);
+      } catch {}
+    }
+    $("updateModal").hidden = true;
+  }
 
   async function checkForUpdates(manual = false) {
     const statusEl = $("updateStatusText");
     const btnCheck = $("btnCheckUpdate");
-    const btnInstall = $("btnInstallUpdate");
-    const lnkRelease = $("lnkReleaseUrl");
-    const headerBadge = $("btnHeaderUpdate");
+    const badge = $("btnUpdateBadge");
 
     if (manual && statusEl) statusEl.textContent = t("update_checking");
     if (btnCheck) btnCheck.disabled = true;
 
     try {
       const res = await fetch(manual ? "/api/update/check?force=1" : "/api/update/check");
-      const data = await res.json();
-      if (!data.ok) {
-        if (manual && statusEl) statusEl.textContent = data.error || t("update_error");
+      const info = await res.json();
+      if (!info.ok) {
+        if (manual && statusEl) statusEl.textContent = info.error || t("update_error");
         return;
       }
 
-      if (data.update_available) {
-        const msg = t("update_available", { ver: data.latest_version });
+      if (info.update_available) {
+        _latestUpdateInfo = info;
+        const msg = t("update_available", { ver: info.latest_version });
         if (statusEl) statusEl.textContent = msg;
-        if (headerBadge) {
-          headerBadge.hidden = false;
-          headerBadge.title = msg;
+        if (badge) {
+          badge.textContent = `⬆️ v${info.latest_version}`;
+          badge.hidden = false;
+          badge.title = t("update_badge_title");
         }
-        if (btnInstall) btnInstall.hidden = !data.can_auto_install;
-        if (lnkRelease) {
-          lnkRelease.href = data.release_url || data.releases_url || "#";
-          lnkRelease.hidden = !!data.can_auto_install;
+        let dismissed = "";
+        try { dismissed = sessionStorage.getItem("tATranslator.dismissedUpdate") || ""; } catch {}
+        if (manual || dismissed !== info.latest_version) {
+          openUpdateModal(info);
         }
       } else {
-        if (statusEl) statusEl.textContent = t("update_up_to_date", { ver: data.current_version });
-        if (headerBadge) headerBadge.hidden = true;
-        if (btnInstall) btnInstall.hidden = true;
-        if (lnkRelease) lnkRelease.hidden = true;
+        if (statusEl) statusEl.textContent = t("update_up_to_date", { ver: info.current_version });
+        if (badge) badge.hidden = true;
       }
     } catch {
       if (manual && statusEl) statusEl.textContent = t("update_error");
@@ -886,60 +1020,89 @@
 
   async function startUpdateInstall() {
     const btnInstall = $("btnInstallUpdate");
-    const btnCheck = $("btnCheckUpdate");
-    const statusEl = $("updateStatusText");
+    const btnDismiss = $("btnDismissUpdate");
     const progWrap = $("updateProgressWrap");
-    const progBar = $("updateProgressBar");
+    const progText = $("updateProgressText");
+    const progPct = $("updateProgressPct");
+    const progFill = $("updateProgressFill");
 
-    if (btnInstall) btnInstall.disabled = true;
-    if (btnCheck) btnCheck.disabled = true;
-    if (progWrap) progWrap.hidden = false;
-    if (progBar) progBar.style.width = "5%";
+    _consecutivePollErrors = 0;
+    _lastPollStatus = "";
+    btnInstall.disabled = true;
+    btnDismiss.disabled = true;
+    progWrap.hidden = false;
+    progText.textContent = t("update_starting_download");
+    progPct.textContent = "0%";
+    progFill.style.width = "0%";
 
     try {
       const res = await fetch("/api/update/install", { method: "POST" });
       const data = await res.json();
-      if (!data.ok) {
-        if (statusEl) statusEl.textContent = data.error || t("update_error");
-        if (btnInstall) btnInstall.disabled = false;
-        if (btnCheck) btnCheck.disabled = false;
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || t("update_start_failed"));
+      }
+      _updatePollTimer = setInterval(pollUpdateStatus, 400);
+      pollUpdateStatus();
+    } catch (err) {
+      const msg = String((err && err.message) || err || "");
+      const isDisconnect = /failed to fetch|networkerror|load failed|network request failed/i.test(msg);
+      if (isDisconnect) {
+        progText.textContent = t("update_restarting");
+        if (!_updatePollTimer) {
+          _updatePollTimer = setInterval(pollUpdateStatus, 400);
+        }
         return;
       }
-      if (_updatePollTimer) clearInterval(_updatePollTimer);
-      _updatePollTimer = setInterval(pollUpdateStatus, 500);
-    } catch {
-      if (statusEl) statusEl.textContent = t("update_error");
-      if (btnInstall) btnInstall.disabled = false;
-      if (btnCheck) btnCheck.disabled = false;
+      btnInstall.disabled = false;
+      btnDismiss.disabled = false;
+      progText.textContent = msg || t("update_error");
     }
   }
 
   async function pollUpdateStatus() {
-    const statusEl = $("updateStatusText");
-    const progBar = $("updateProgressBar");
     const btnInstall = $("btnInstallUpdate");
-    const btnCheck = $("btnCheckUpdate");
+    const btnDismiss = $("btnDismissUpdate");
+    const progText = $("updateProgressText");
+    const progPct = $("updateProgressPct");
+    const progFill = $("updateProgressFill");
+
     try {
       const res = await fetch("/api/update/status");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const st = await res.json();
-      if (statusEl && st.message) statusEl.textContent = st.message;
-      if (progBar && typeof st.progress === "number") {
-        progBar.style.width = `${Math.max(0, Math.min(100, st.progress))}%`;
-      }
-      if (st.status === "error") {
+      _consecutivePollErrors = 0;
+      _lastPollStatus = String(st.status || "");
+
+      const pct = Math.max(0, Math.min(100, Number(st.progress || 0)));
+      progFill.style.width = `${pct}%`;
+      progPct.textContent = `${pct}%`;
+      progText.textContent = st.message || t("update_installing");
+
+      if (st.status === "restarting") {
         clearInterval(_updatePollTimer);
         _updatePollTimer = null;
-        if (statusEl) statusEl.textContent = st.error || st.message || t("update_error");
-        if (btnInstall) btnInstall.disabled = false;
-        if (btnCheck) btnCheck.disabled = false;
-      } else if (st.status === "restarting") {
+      } else if (st.status === "error") {
         clearInterval(_updatePollTimer);
         _updatePollTimer = null;
+        btnInstall.disabled = false;
+        btnDismiss.disabled = false;
+        progText.textContent = st.error || st.message || t("update_error");
       }
     } catch {
-      // Server exiting for restart
-      clearInterval(_updatePollTimer);
-      _updatePollTimer = null;
+      _consecutivePollErrors += 1;
+      if (_consecutivePollErrors >= 5) {
+        clearInterval(_updatePollTimer);
+        _updatePollTimer = null;
+        if (_lastPollStatus === "applying" || _lastPollStatus === "restarting") {
+          progFill.style.width = "100%";
+          progPct.textContent = "100%";
+          progText.textContent = t("update_restarting");
+        } else {
+          btnInstall.disabled = false;
+          btnDismiss.disabled = false;
+          progText.textContent = t("update_connection_lost");
+        }
+      }
     }
   }
 

@@ -2,6 +2,11 @@
 
 All notable changes to **thomo.ART tA-Translator** are documented in this file.
 
+## [v1.1] – 2026-12-01
+### StudioCockpit-Style GitHub Update Modal & Header Badges
+- **Dedicated Update Modal (`web/index.html`, `web/style.css`, `web/app.js`):** Added a standalone GitHub Update Modal matching `tA-Studio-Cockpit` with version comparison pills (`Current` → `New`), XSS-safe formatted release notes, percentage progress bar, and resilient disconnect/restart polling.
+- **Header Badges (`web/index.html`, `web/style.css`, `web/app.js`):** Made the version badge clickable (`brand-badge-clickable`) for manual update checks and switched the update notification to a pulsing amber `⬆️ vX.Y` badge.
+
 ## [v1.0] – 2026-12-01
 ### README Feedback Links
 - **`README.md`:** Removed GitHub Discussions links and pointed feedback & bug reports directly to GitHub Issues.
