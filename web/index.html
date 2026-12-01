@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>thomo.ART tA-Translator v0.7</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">🌐</span>
+      <span class="brand-thomo">thomo.ART</span>
+      <b class="brand-title">tA-Translator</b>
+      <span class="brand-badge" id="brandVersion">v0.7</span>
+      <button type="button" class="update-badge" id="btnHeaderUpdate" hidden title="Update verfügbar">⬆️ Update</button>
+    </div>
+
+    <div class="spacer"></div>
+
+    <button type="button" class="status-pill is-active" id="btnToggleActive" title="Globalen Hotkey pausieren oder aktivieren" data-i18n-title="toggle_active_title">
+      <span class="status-dot"></span>
+      <span id="statusText">Aktiv</span>
+      <span class="hotkey-chip" id="headerHotkey">Ctrl+Alt+T</span>
+    </button>
+
+    <button type="button" class="btn-action" id="btnMinimizeTray" title="Fenster in den System-Tray minimieren" data-i18n-title="btn_tray_title" data-i18n="btn_tray">🗕 Tray</button>
+    <button type="button" class="btn-action" id="btnHelp" title="Anleitung &amp; Hilfe" data-i18n-title="btn_help_title" data-i18n="btn_help">❓ Hilfe</button>
+    <button type="button" class="btn-action" id="btnSettings" title="Einstellungen" data-i18n-title="btn_settings_title" style="padding: 6px 10px;">⚙️</button>
+    <button type="button" class="btn-action btn-danger" id="btnQuitApp" title="tA-Translator komplett beenden" data-i18n-title="btn_quit_title" data-i18n="btn_quit">⏻ Beenden</button>
+  </header>
+
+  <main class="main-grid">
+    <!-- Left: Manual Translator + History -->
+    <section class="col-left">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title"><span class="icon">💬</span> <span data-i18n="card_manual">Manuelle Übersetzung</span></span>
+          <span class="detected-badge" id="manualDetectedBadge" hidden>Erkannt: —</span>
+        </div>
+
+        <div class="lang-bar">
+          <select id="selManualSource" title="Quellsprache" data-i18n-title="manual_src_title">
+            <option value="auto" selected>Automatisch erkennen</option>
+          </select>
+          <button type="button" class="btn-icon" id="btnSwapManual" title="Sprachen tauschen" data-i18n-title="btn_swap_title">⇄</button>
+          <select id="selManualTarget" title="Zielsprache" data-i18n-title="manual_tgt_title"></select>
+          <button type="button" class="btn-primary" id="btnManualTranslate" data-i18n="btn_translate">Übersetzen</button>
+        </div>
+
+        <div class="translate-boxes">
+          <div class="box-wrap">
+            <textarea id="txtManualSource" placeholder="Text eingeben (Ctrl+Enter zum Übersetzen)…" data-i18n-placeholder="manual_src_placeholder"></textarea>
+            <div class="box-actions">
+              <button type="button" class="btn-mini" id="btnClearSource" data-i18n="btn_clear">Leeren</button>
+            </div>
+          </div>
+          <div class="box-wrap">
+            <textarea id="txtManualTarget" readonly placeholder="Übersetzung erscheint hier…" data-i18n-placeholder="manual_tgt_placeholder"></textarea>
+            <div class="box-actions">
+              <button type="button" class="btn-mini" id="btnCopyTarget" data-i18n="btn_copy">📋 Kopieren</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card history-card">
+        <div class="card-header">
+          <span class="card-title"><span class="icon">🕒</span> <span data-i18n="card_history">Verlauf</span></span>
+          <button type="button" class="btn-mini" id="btnClearHistory" data-i18n="btn_clear_history">Verlauf leeren</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty-hint" data-i18n="history_empty">Noch keine Übersetzungen in dieser Sitzung.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Smart-Hotkey & Languages -->
+    <aside class="col-right">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title"><span class="icon">⚡</span> <span data-i18n="card_hotkey">Smart-Hotkey (Option A)</span></span>
+          <button type="button" class="btn-mini" id="btnOpenSettingsInline" data-i18n="btn_more_settings">⚙️ Einstellungen</button>
+        </div>
+
+        <p class="info-note" id="smartHotkeyInfo" data-i18n-html="smart_hotkey_info"></p>
+
+        <div class="field-group">
+          <label class="field-label" for="inpHotkey" data-i18n="lbl_hotkey">Globaler Hotkey</label>
+          <div class="hotkey-row">
+            <input type="text" id="inpHotkey" readonly value="Ctrl+Alt+T" title="Klicken und gewünschte Tastenkombination drücken" data-i18n-title="inp_hotkey_title">
+            <button type="button" class="btn-action" id="btnRecordHotkey" data-i18n="btn_change_hotkey">🎙️ Ändern</button>
+          </div>
+          <div class="preset-chips">
+            <button type="button" class="chip" data-hotkey="Ctrl+Alt+T">Ctrl+Alt+T</button>
+            <button type="button" class="chip" data-hotkey="Ctrl+Shift+Y">Ctrl+Shift+Y</button>
+            <button type="button" class="chip" data-hotkey="Alt+Q">Alt+Q</button>
+            <button type="button" class="chip" data-hotkey="F9">F9</button>
+          </div>
+          <div class="error-msg" id="hotkeyError" hidden></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="selNativeLang" data-i18n="lbl_native_lang">Muttersprache (Standard: DE)</label>
+            <select id="selNativeLang"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="selTargetLang" data-i18n="lbl_target_lang">Zielsprache (Standard: EN)</label>
+            <select id="selTargetLang"></select>
+          </div>
+        </div>
+
+        <div class="save-bar">
+          <span class="save-status" id="saveStatus"></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title" data-i18n="settings_title">⚙️ Einstellungen</span>
+        <button type="button" class="btn-mini" id="btnCloseSettings" title="Schließen" data-i18n-title="btn_close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label" for="selUiLang" data-i18n="settings_ui_lang">App-Sprache / Language</label>
+          <select id="selUiLang">
+            <option value="de">Deutsch (German)</option>
+            <option value="en">English (Englisch)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="selAutoClose" data-i18n="lbl_auto_close">Popup automatisch schließen</label>
+          <select id="selAutoClose">
+            <option value="0" data-i18n="opt_auto_close_0">Aus (Klick daneben oder Esc)</option>
+            <option value="5" data-i18n="opt_auto_close_5">Nach 5 Sekunden</option>
+            <option value="10" data-i18n="opt_auto_close_10">Nach 10 Sekunden</option>
+            <option value="15" data-i18n="opt_auto_close_15">Nach 15 Sekunden</option>
+          </select>
+        </div>
+
+        <div class="toggles-list">
+          <label class="toggle-item">
+            <input type="checkbox" id="chkRestoreClipboard" checked>
+            <span data-i18n="chk_restore_clipboard">Zwischenablage nach Übersetzung wiederherstellen</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="chkAutostart">
+            <span data-i18n="chk_autostart">Autostart mit Windows (nur im Tray starten)</span>
+          </label>
+        </div>
+
+        <div class="update-box">
+          <div class="update-box-header">
+            <span class="field-label" data-i18n="update_title">App-Updates (GitHub)</span>
+            <span class="update-status-text" id="updateStatusText" data-i18n="update_idle">Noch nicht geprüft</span>
+          </div>
+          <div class="update-actions">
+            <button type="button" class="btn-mini" id="btnCheckUpdate" data-i18n="btn_check_update">Nach Updates suchen</button>
+            <button type="button" class="btn-primary btn-sm" id="btnInstallUpdate" hidden data-i18n="btn_install_update">Update installieren &amp; neu starten</button>
+            <a class="btn-mini update-link" id="lnkReleaseUrl" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="btn_open_release">Release öffnen ↗</a>
+          </div>
+          <div class="update-progress-wrap" id="updateProgressWrap" hidden>
+            <div class="update-progress-bar" id="updateProgressBar"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="save-status" id="modalSaveStatus"></span>
+        <button type="button" class="btn-primary" id="btnSettingsDone" data-i18n="btn_done">Fertig</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-overlay" id="helpModal" hidden>
+    <div class="modal-card help-modal-card">
+      <div class="modal-header">
+        <span class="modal-title" data-i18n="help_title">❓ So funktioniert tA-Translator</span>
+        <button type="button" class="btn-mini" id="btnCloseHelp" title="Schließen" data-i18n-title="btn_close">✕</button>
+      </div>
+      <div class="modal-body help-body" id="helpBody" data-i18n-html="help_body_html"></div>
+      <div class="modal-footer">
+        <span class="help-tip" data-i18n="help_footer_tip">Tipp: Im Menü ⚙️ kannst du jederzeit zwischen Deutsch &amp; Englisch wechseln.</span>
+        <button type="button" class="btn-primary" id="btnHelpDone" data-i18n="btn_help_done">Verstanden</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

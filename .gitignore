@@ -1,0 +1,27 @@
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build & Distribution (EXE gehört in GitHub Releases, nicht ins Repo)
+build/
+dist/
+*.exe
+
+# Lokale Backups & Logs
+backups/
+*.log
+
+# Nutzerspezifische Daten, History & Konfiguration (niemals ins Repo)
+config.json
+port.txt
+history.json
+*history*.json
+data/
+
+# Virtuelle Umgebungen & IDE
+.venv/
+venv/
+.vscode/
+.idea/
+.agents/rules/

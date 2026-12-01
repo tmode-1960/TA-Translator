@@ -1,0 +1,43 @@
+name: Build and Release tA-Translator
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile check
+        run: |
+          python -m py_compile server.py translator.py win_input.py popup.py updater.py backup.py bump_version.py
+
+      - name: Build tA-Translator.exe
+        run: |
+          python -m PyInstaller --clean --noconfirm tA-Translator.spec
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "tA-Translator ${{ github.ref_name }}"
+          generate_release_notes: true
+          make_latest: true
+          files: |
+            dist/tA-Translator.exe
