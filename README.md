@@ -1,97 +1,99 @@
-# thomo.ART tA-Translator (v0.8)
+# thomo.ART tA-Translator (v0.9)
 
-Ein kompakter Windows-Desktop- und Tray-Übersetzer im Design der **thomo.ART** Studio-Apps (`tA-Studio-Cockpit`, `tA-VideoMaker`, `tA-MusicMaker`) — mit Google Translate im Hintergrund (ohne API-Key) und direkter Hotkey-Integration für **Discord**, Browser und Desktop-Apps.
+A compact Windows desktop and tray translator in the signature **thomo.ART** Studio UI design (`tA-Studio-Cockpit`, `tA-VideoMaker`, `tA-MusicMaker`) — powered by Google Translate (no API key required) with direct hotkey integration for **Discord**, browsers, and desktop apps.
 
-> **💬 Feedback & Community:** Du hast eine Idee, Frage oder einen Bug gefunden? Nutze gerne **[GitHub Discussions](https://github.com/tmode-1960/TA-Translator/discussions)** oder eröffne ein **[Issue](https://github.com/tmode-1960/TA-Translator/issues/new/choose)** — Feedback fließt direkt in die Weiterentwicklung ein!
-
----
-
-## 🧩 Funktionen & Module
-
-### ⚡ Smart-Hotkey & Inline-Übersetzung
-* **Bidirektionale Automatik (Standard: `Ctrl+Alt+T`):**
-  * **Muttersprache → Zielsprache** (Standard: Deutsch → Englisch): Markierter Text wird übersetzt und **direkt im Textfeld ersetzt** – ideal für Chat-Eingaben in Discord.
-  * **Fremdsprache → Muttersprache:** Markierter Text wird übersetzt und in einem kompakten **Dark-Theme-Popup** direkt am Mauszeiger angezeigt (`Esc` oder Klick daneben schließt das Popup).
-* **Frei konfigurierbarer Hotkey:** Direkt in der UI per Tastendruck oder Schnellauswahl-Chips (`F9`, `Alt+Q`, `Ctrl+Alt+T`, …) anpassbar.
-* **Zwischenablage-Schutz:** Optionales automatisches Wiederherstellen der vorherigen Zwischenablage nach der Übersetzung.
-
-### 💬 Manueller Übersetzer & Sitzungsverlauf
-* **Direkte Text-Übersetzung:** Zwei-Felder-Übersetzer im Hauptfenster mit automatischer Spracherkennung, Sprachentausch (`⇄`) und `Ctrl+Enter`-Shortcut.
-* **Sitzungsverlauf (In-Memory):** Zeigt die letzten 25 Übersetzungen der aktuellen Sitzung mit 1-Klick-Kopie – wird beim Beenden vollständig verworfen.
-
-### 📌 System-Tray, Autostart & Auto-Updater
-* **System-Tray (`pystray`):** Läuft unauffällig im Hintergrund weiter, wenn das Fenster geschlossen oder minimiert wird (Doppelklick öffnet das Fenster, Rechtsklick zum Pausieren oder Beenden).
-* **Windows-Autostart:** Optionaler Start direkt im Tray (`--tray`) über die Einstellungen aktivierbar.
-* **GitHub Auto-Updater:** Prüft automatisch auf neue GitHub Releases und aktualisiert die Standalone-`.exe` mit einem Klick inklusive automatischem Neustart.
-
-![thomo.ART tA-Translator — Desktop-UI & Smart-Hotkey](assets/tA-Translator.png)
+> **💬 Feedback & Community:** Have an idea, question, or bug report? Join **[GitHub Discussions](https://github.com/tmode-1960/TA-Translator/discussions)** or open an **[Issue](https://github.com/tmode-1960/TA-Translator/issues/new/choose)** — user feedback directly shapes new features!
 
 ---
 
-## ⚙️ Plattform & Desktop-Features
-* **Native Desktop-App (`pywebview` / Edge WebView2):** Läuft als eigenständige Windows-App (`tA-Translator.exe`) ohne Browser-Ballast.
-* **Zweisprachige Oberfläche:** Umschaltbar zwischen **Deutsch** und **English**, inklusive ausführlicher In-App-Anleitung (`❓ Hilfe` / [USER_GUIDE.md](USER_GUIDE.md)).
-* **Single-Instance-Schutz:** Ein erneuter Start holt automatisch das bereits laufende Fenster in den Vordergrund.
+## 🧩 Features & Modules
+
+### ⚡ Smart Hotkey & Inline Translation
+* **Bidirectional Auto-Mode (Default: `Ctrl+Alt+T`):**
+  * **Native → Target Language** (Default: German → English): Highlighted text is translated and **replaced in-place** — ideal for chat input boxes like Discord.
+  * **Foreign → Native Language:** Highlighted text is translated and shown in a compact **dark-theme popup** right next to your mouse cursor (`Esc` or clicking outside closes it).
+* **Customizable Hotkey:** Rebind directly in the UI via key capture or quick-select chips (`F9`, `Alt+Q`, `Ctrl+Alt+T`, …).
+* **Clipboard Protection:** Optionally restores your previous clipboard contents after each translation.
+
+### 💬 Manual Translator & Session History
+* **Direct Text Translation:** Two-pane translator in the main window with automatic language detection, language swap (`⇄`), and `Ctrl+Enter` shortcut.
+* **Session History (In-Memory):** Lists the last 25 translations from the current session with 1-click copy — completely cleared on exit.
+
+### 📌 System Tray, Autostart & Auto-Updater
+* **System Tray (`pystray`):** Keeps running quietly in the background when closed or minimized (double-click to restore the window, right-click to pause or quit).
+* **Windows Autostart:** Optional silent tray startup (`--tray`) toggleable directly in Settings.
+* **GitHub Auto-Updater:** Automatically checks for new GitHub Releases and updates the standalone `.exe` in one click, including automatic restart.
+
+![thomo.ART tA-Translator — Desktop UI & Smart Hotkey](assets/tA-Translator.png)
 
 ---
 
-## 📋 Voraussetzungen & Setup
+## ⚙️ Platform & Desktop Features
+* **Native Desktop App (`pywebview` / Edge WebView2):** Runs as a standalone Windows executable (`tA-Translator.exe`) with zero browser clutter.
+* **Bilingual UI:** Switchable between **German** and **English**, including an interactive in-app guide (`❓ Help` / [USER_GUIDE.md](USER_GUIDE.md)).
+* **Single-Instance Protection:** Launching the app again brings the existing window to the foreground.
+
+---
+
+## 📋 Requirements & Setup
 
 ### Option A: Standalone Windows Release (`tA-Translator.exe`)
-1. Lade die aktuelle `tA-Translator.exe` von [GitHub Releases](https://github.com/tmode-1960/TA-Translator/releases) herunter.
-2. Starte **`tA-Translator.exe`** (keine Installation nötig; Einstellungen werden lokal unter `%APPDATA%\tA-Translator\config.json` gespeichert).
+1. Download the latest `tA-Translator.exe` from [GitHub Releases](https://github.com/tmode-1960/TA-Translator/releases).
+2. Run **`tA-Translator.exe`** (no installation required; settings are stored locally in `%APPDATA%\tA-Translator\config.json`).
 
-> **Hinweis zu Windows SmartScreen:** Da `tA-Translator.exe` nicht kostenpflichtig code-signiert ist, zeigt Windows beim ersten Start eventuell eine Warnung (*„Unbekannter Herausgeber“*) — klicke dort auf **„Weitere Informationen“ → „Trotzdem ausführen“**.
+> **Note on Windows SmartScreen:** `tA-Translator.exe` is unsigned, so Windows may show an *"Unknown publisher"* prompt on first launch — click *More info → Run anyway*.
 
-### Option B: Start aus dem Python-Quellcode
-1. Python **3.11+** (Windows) und Git.
-2. Repository klonen:
+### Option B: Running from Python Source
+1. Python **3.11+** (Windows) and Git.
+2. Clone the repository:
    ```bash
    git clone https://github.com/tmode-1960/TA-Translator.git
    cd TA-Translator
    ```
-3. Abhängigkeiten installieren:
+3. Install Python dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-4. App starten oder `.exe` bauen:
+4. Run the app or build the `.exe`:
    ```bat
    python server.py
    ```
-   Oder als Standalone-`.exe` unter `dist\tA-Translator.exe` bauen:
+   Or build the standalone `.exe` at `dist\tA-Translator.exe`:
    ```bat
    build_app.bat
    ```
 
 ---
 
-## 🔒 Sicherheit & Datenschutz
-* **Keine persistente History:** Der Übersetzungsverlauf existiert ausschließlich **im Arbeitsspeicher** der laufenden Sitzung (max. 25 Einträge) und wird niemals auf die Festplatte geschrieben oder weitergegeben.
-* **Rein lokal & Discord-TOS-konform:** Arbeitet ausschließlich über lokale Windows-Eingabeaktionen (`Ctrl+C` / `Ctrl+V`) auf expliziten Hotkey-Druck — keine Discord-Client-Modifikationen, keine API-Automatisierung, kein automatisches Absenden.
-* **Sicherer Auto-Updater:** Akzeptiert ausschließlich HTTPS-Downloads von offiziellen GitHub-Domains (`github.com`, `*.githubusercontent.com`).
+## 🔒 Security & Privacy
+* **No Persistent History:** Translation history lives strictly **in memory** during the active session (max 25 entries) and is never written to disk or transmitted externally.
+* **Local-Only & Discord-TOS-Compliant:** Uses standard local Windows clipboard/input actions (`Ctrl+C` / `Ctrl+V`) on explicit hotkey press only — no Discord client modifications, no API automation, no auto-sending.
+* **Verified Auto-Updater:** Accepts HTTPS downloads exclusively from official GitHub domains (`github.com`, `*.githubusercontent.com`).
 
 ---
 
 ## 📝 Recent Changes (Changelog)
 
+* **v0.9:**
+  * **English Documentation (`README.md`, `CHANGELOG.md`):** Translated `README.md` and `CHANGELOG.md` completely into English, matching `tA-Studio-Cockpit`.
 * **v0.8:**
-  * **Dokumentation & Screenshot (`README.md`, `CHANGELOG.md`, `assets/tA-Translator.png`):** `README.md` strukturell an `tA-Studio-Cockpit` angeglichen (inkl. Screenshot, Sicherheits-/Datenschutzhinweisen, GPL-3.0-Copyright-Footer und verlinktem `CHANGELOG.md`).
+  * **Documentation & Screenshot (`README.md`, `CHANGELOG.md`, `assets/tA-Translator.png`):** Aligned `README.md` structure with `tA-Studio-Cockpit` (including app screenshot, security/privacy notes, GPL-3.0 copyright footer, and linked `CHANGELOG.md`).
 * **v0.7:**
-  * **GitHub Auto-Updater (`updater.py`, `server.py`, `web/`):** Automatische Release-Prüfung gegen `tmode-1960/TA-Translator`, Header-Update-Badge sowie 1-Klick-Download, Installation und Neustart für `tA-Translator.exe`.
-  * **GitHub Actions Release-Pipeline (`.github/workflows/release.yml`, `build_app.bat`):** Automatischer Windows-Build bei `v*`-Tags, `--nopause`-Unterstützung in `build_app.bat`, `LICENSE` (GPL-3.0) und erweiterte Dokumentation.
+  * **GitHub Auto-Updater (`updater.py`, `server.py`, `web/`):** Added automatic release checking against `tmode-1960/TA-Translator`, header update badge, and 1-click download, install, and restart for `tA-Translator.exe`.
+  * **GitHub Actions Release Pipeline (`.github/workflows/release.yml`, `build_app.bat`):** Automated Windows `.exe` builds on `v*` tags, added `--nopause` support to `build_app.bat`, `LICENSE` (GPL-3.0), and expanded documentation.
 * **v0.6:**
-  * **Initiales Release (`server.py`, `translator.py`, `win_input.py`, `popup.py`, `web/`):** Smart-Hotkey (`Ctrl+Alt+T`), Dark-Theme-Popup am Mauszeiger, manueller Übersetzer, In-Memory-Verlauf, System-Tray, Windows-Autostart (`--tray`) und Single-Instance-Schutz.
+  * **Initial Release (`server.py`, `translator.py`, `win_input.py`, `popup.py`, `web/`):** Smart Hotkey (`Ctrl+Alt+T`), dark-theme cursor popup, manual translator, in-memory history, system tray, Windows autostart (`--tray`), and single-instance protection.
 
-👉 Ausführliche Release-Notes: [CHANGELOG.md](CHANGELOG.md)
+👉 Detailed release notes: [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
-## 💬 Feedback, Feature-Wünsche & Bug-Reports
+## 💬 Feedback, Feature Requests & Bug Reports
 
-tA-Translator wird aktiv weiterentwickelt — dein Feedback hilft direkt dabei, neue Funktionen und Verbesserungen zu priorisieren!
+tA-Translator is actively maintained — your feedback, workflow ideas, and bug reports help decide what gets built next!
 
-* **💡 Ideen & Fragen:** Starte einen Thread in **[GitHub Discussions](https://github.com/tmode-1960/TA-Translator/discussions)**.
-* **✨ Feature-Wünsche & 🐛 Bug-Reports:** Erstelle ein **[Issue](https://github.com/tmode-1960/TA-Translator/issues/new/choose)**.
+* **💡 Ideas & Questions:** Start a thread in **[GitHub Discussions](https://github.com/tmode-1960/TA-Translator/discussions)**.
+* **✨ Feature Requests & 🐛 Bug Reports:** Open an **[Issue](https://github.com/tmode-1960/TA-Translator/issues/new/choose)**.
 
 ---
 
