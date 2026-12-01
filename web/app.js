@@ -1119,5 +1119,15 @@
     setInterval(() => {
       if (!document.hidden) refreshState(false);
     }, 2500);
+    setInterval(() => {
+      if (!$("btnInstallUpdate").disabled && $("updateModal").hidden) {
+        checkForUpdates(false);
+      }
+    }, 30 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !$("btnInstallUpdate").disabled && $("updateModal").hidden) {
+        checkForUpdates(false);
+      }
+    });
   });
 })();

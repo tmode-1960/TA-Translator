@@ -2,6 +2,10 @@
 
 All notable changes to **thomo.ART tA-Translator** are documented in this file.
 
+## [v1.5] – 2026-12-01
+### Periodic Background Update Checks
+- **Automatic Tray & Interval Checks (`web/app.js`):** Added a 30-minute background update check interval plus an automatic check when restoring the window from the system tray (`visibilitychange`), using the 30-minute cache in `updater.py`.
+
 ## [v1.4] – 2026-12-01
 ### Version Placeholder Fix
 - **i18n Template Interpolation (`web/app.js`):** Extended `t(key, vars)` to replace `{...}` placeholders so update status texts and modal version pills show actual version numbers instead of `v{ver}`.

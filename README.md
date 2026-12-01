@@ -1,4 +1,4 @@
-# thomo.ART tA-Translator (v1.4)
+# thomo.ART tA-Translator (v1.5)
 
 A compact Windows desktop and tray translator in the signature **thomo.ART** Studio UI design (`tA-Studio-Cockpit`, `tA-VideoMaker`, `tA-MusicMaker`) — powered by Google Translate (no API key required) with direct hotkey integration for **Discord**, browsers, and desktop apps.
 
@@ -74,6 +74,8 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
 
 ## 📝 Recent Changes (Changelog)
 
+* **v1.5:**
+  * **Periodic Background Update Checks (`web/app.js`):** Added automatic 30-minute background update checks plus a check when restoring the window from the system tray (`visibilitychange`), respecting the 30-minute server cache.
 * **v1.4:**
   * **Version Placeholder Fix (`web/app.js`):** Extended `t(key, vars)` to interpolate `{...}` placeholders (such as `{ver}`) so update status labels and modal version pills display actual version numbers instead of literal `v{ver}`.
 * **v1.3:**
@@ -82,11 +84,11 @@ A compact Windows desktop and tray translator in the signature **thomo.ART** Stu
   * **Collapsible Changelog History (`README.md`):** Limited visible changelog entries to the 5 most recent releases and moved older versions into a collapsible `<details>` section matching `tA-Studio-Cockpit`.
 * **v1.1:**
   * **StudioCockpit-Style Update Modal (`web/index.html`, `web/style.css`, `web/app.js`):** Replaced the inline settings update controls with a dedicated GitHub Update Modal (version comparison pills, formatted HTML release notes, percentage progress bar, and resilient restart handling), clickable version badge, and pulsing `⬆️ vX.Y` header badge.
+<details>
+<summary>Older releases (v0.6 – v1.0)</summary>
+
 * **v1.0:**
   * **README Feedback Links (`README.md`):** Removed GitHub Discussions links and kept direct Issue links.
-<details>
-<summary>Older releases (v0.6 – v0.9)</summary>
-
 * **v0.9:**
   * **English Documentation (`README.md`, `CHANGELOG.md`):** Translated `README.md` and `CHANGELOG.md` completely into English, matching `tA-Studio-Cockpit`.
 * **v0.8:**
