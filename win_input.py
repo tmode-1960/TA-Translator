@@ -8,7 +8,7 @@ import threading
 import time
 import winreg
 from ctypes import wintypes
-from typing import Callable, Optional, Tuple
+from typing import Callable, NamedTuple, Optional, Tuple, Union
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -100,6 +100,8 @@ kernel32.GlobalUnlock.argtypes = [wintypes.HGLOBAL]
 kernel32.GlobalUnlock.restype = wintypes.BOOL
 kernel32.GlobalFree.argtypes = [wintypes.HGLOBAL]
 kernel32.GlobalFree.restype = wintypes.HGLOBAL
+kernel32.GlobalSize.argtypes = [wintypes.HGLOBAL]
+kernel32.GlobalSize.restype = ctypes.c_size_t
 kernel32.GetCurrentThreadId.argtypes = []
 kernel32.GetCurrentThreadId.restype = wintypes.DWORD
 
@@ -115,6 +117,10 @@ user32.SetClipboardData.argtypes = [wintypes.UINT, wintypes.HANDLE]
 user32.SetClipboardData.restype = wintypes.HANDLE
 user32.GetClipboardSequenceNumber.argtypes = []
 user32.GetClipboardSequenceNumber.restype = wintypes.DWORD
+user32.RegisterClipboardFormatW.argtypes = [wintypes.LPCWSTR]
+user32.RegisterClipboardFormatW.restype = wintypes.UINT
+user32.IsClipboardFormatAvailable.argtypes = [wintypes.UINT]
+user32.IsClipboardFormatAvailable.restype = wintypes.BOOL
 
 user32.SendInput.argtypes = [wintypes.UINT, ctypes.POINTER(INPUT), ctypes.c_int]
 user32.SendInput.restype = wintypes.UINT
@@ -286,33 +292,105 @@ class HotkeyManager:
 # ---------------------------------------------------------------------------
 # Clipboard & Keyboard Simulation
 # ---------------------------------------------------------------------------
+class ClipboardSnapshot(NamedTuple):
+    """Snapshot of clipboard text and Windows privacy/history protection flags."""
+
+    text: Optional[str]
+    is_sensitive: bool = False
+
+
+_FMT_EXCLUDE_MONITOR = user32.RegisterClipboardFormatW("ExcludeClipboardContentFromMonitorProcessing")
+_FMT_CAN_HISTORY = user32.RegisterClipboardFormatW("CanIncludeInClipboardHistory")
+_FMT_CAN_CLOUD = user32.RegisterClipboardFormatW("CanUploadToCloudClipboard")
+
+
 def get_clipboard_sequence_number() -> int:
     return int(user32.GetClipboardSequenceNumber())
 
 
-def get_clipboard_text(retries: int = 8, delay: float = 0.025) -> Optional[str]:
-    """Read Unicode text from Windows clipboard safely."""
+def _read_clipboard_dword_locked(fmt_id: int) -> Optional[int]:
+    if not fmt_id or not user32.IsClipboardFormatAvailable(fmt_id):
+        return None
+    handle = user32.GetClipboardData(fmt_id)
+    if not handle or kernel32.GlobalSize(handle) < 4:
+        return None
+    ptr = kernel32.GlobalLock(handle)
+    if not ptr:
+        return None
+    try:
+        return int(ctypes.c_uint32.from_address(ptr).value)
+    finally:
+        kernel32.GlobalUnlock(handle)
+
+
+def _is_clipboard_sensitive_locked() -> bool:
+    if _FMT_EXCLUDE_MONITOR and user32.IsClipboardFormatAvailable(_FMT_EXCLUDE_MONITOR):
+        return True
+    if _read_clipboard_dword_locked(_FMT_CAN_HISTORY) == 0:
+        return True
+    if _read_clipboard_dword_locked(_FMT_CAN_CLOUD) == 0:
+        return True
+    return False
+
+
+def _set_clipboard_dword_locked(fmt_id: int, value: int) -> None:
+    if not fmt_id:
+        return
+    h_mem = kernel32.GlobalAlloc(GMEM_MOVEABLE, 4)
+    if not h_mem:
+        return
+    ptr = kernel32.GlobalLock(h_mem)
+    if not ptr:
+        kernel32.GlobalFree(h_mem)
+        return
+    try:
+        ctypes.c_uint32.from_address(ptr).value = value
+    finally:
+        kernel32.GlobalUnlock(h_mem)
+    if not user32.SetClipboardData(fmt_id, h_mem):
+        kernel32.GlobalFree(h_mem)
+
+
+def _apply_clipboard_sensitivity_locked() -> None:
+    _set_clipboard_dword_locked(_FMT_EXCLUDE_MONITOR, 1)
+    _set_clipboard_dword_locked(_FMT_CAN_HISTORY, 0)
+    _set_clipboard_dword_locked(_FMT_CAN_CLOUD, 0)
+
+
+def get_clipboard_snapshot(retries: int = 8, delay: float = 0.025) -> ClipboardSnapshot:
+    """Read Unicode text and privacy/history flags from Windows clipboard safely."""
     for _ in range(retries):
         if user32.OpenClipboard(None):
             try:
+                sensitive = _is_clipboard_sensitive_locked()
                 handle = user32.GetClipboardData(CF_UNICODETEXT)
                 if not handle:
-                    return None
+                    return ClipboardSnapshot(text=None, is_sensitive=sensitive)
                 ptr = kernel32.GlobalLock(handle)
                 if not ptr:
-                    return None
+                    return ClipboardSnapshot(text=None, is_sensitive=sensitive)
                 try:
-                    return ctypes.wstring_at(ptr)
+                    return ClipboardSnapshot(text=ctypes.wstring_at(ptr), is_sensitive=sensitive)
                 finally:
                     kernel32.GlobalUnlock(handle)
             finally:
                 user32.CloseClipboard()
         time.sleep(delay)
-    return None
+    return ClipboardSnapshot(text=None, is_sensitive=False)
 
 
-def set_clipboard_text(text: str, retries: int = 8, delay: float = 0.025) -> bool:
-    """Write Unicode text to Windows clipboard safely."""
+def get_clipboard_text(retries: int = 8, delay: float = 0.025) -> Optional[str]:
+    """Read Unicode text from Windows clipboard safely."""
+    return get_clipboard_snapshot(retries=retries, delay=delay).text
+
+
+def set_clipboard_text(
+    text: str,
+    retries: int = 8,
+    delay: float = 0.025,
+    sensitive: bool = False,
+) -> bool:
+    """Write Unicode text to Windows clipboard safely, optionally preserving privacy flags."""
     data = (text + "\0").encode("utf-16-le")
     for _ in range(retries):
         if user32.OpenClipboard(None):
@@ -332,6 +410,8 @@ def set_clipboard_text(text: str, retries: int = 8, delay: float = 0.025) -> boo
                 if not user32.SetClipboardData(CF_UNICODETEXT, h_mem):
                     kernel32.GlobalFree(h_mem)
                     return False
+                if sensitive:
+                    _apply_clipboard_sensitivity_locked()
                 return True
             finally:
                 user32.CloseClipboard()
@@ -385,13 +465,15 @@ def send_ctrl_combo(char_vk: int) -> None:
     _send_inputs(inputs)
 
 
-def capture_selected_text(timeout: float = 0.45) -> Tuple[Optional[str], Optional[str]]:
+def capture_selected_text(timeout: float = 0.45) -> Tuple[Optional[str], Optional[ClipboardSnapshot]]:
     """Simulate Ctrl+C to capture currently selected text.
 
     Returns:
-        Tuple of (captured_text, previous_clipboard_text).
+        Tuple of (captured_text, previous_clipboard_snapshot).
+        When Ctrl+C does not modify the clipboard (nothing selected),
+        returns (None, None) so the caller does not touch the clipboard.
     """
-    prev_clip = get_clipboard_text()
+    prev_clip = get_clipboard_snapshot()
     seq_before = get_clipboard_sequence_number()
 
     wait_and_release_modifiers()
@@ -405,18 +487,29 @@ def capture_selected_text(timeout: float = 0.45) -> Tuple[Optional[str], Optiona
             return captured, prev_clip
         time.sleep(0.015)
 
-    return None, prev_clip
+    return None, None
 
 
-def paste_text(text: str, restore_clipboard: Optional[str] = None) -> bool:
+def paste_text(
+    text: str,
+    restore_clipboard: Optional[Union[ClipboardSnapshot, str]] = None,
+) -> bool:
     """Put `text` into clipboard and simulate Ctrl+V, then optionally restore clipboard."""
     if not set_clipboard_text(text):
         return False
     wait_and_release_modifiers(timeout=0.15)
     send_ctrl_combo(ord("V"))
     if restore_clipboard is not None:
-        time.sleep(0.16)
-        set_clipboard_text(restore_clipboard)
+        if isinstance(restore_clipboard, ClipboardSnapshot):
+            if restore_clipboard.text is not None:
+                time.sleep(0.16)
+                set_clipboard_text(
+                    restore_clipboard.text,
+                    sensitive=restore_clipboard.is_sensitive,
+                )
+        else:
+            time.sleep(0.16)
+            set_clipboard_text(restore_clipboard)
     return True
 
 

@@ -2,6 +2,12 @@
 
 All notable changes to **thomo.ART tA-Translator** are documented in this file.
 
+## [v1.7] – 2026-12-17
+### Password-Manager Clipboard Protection & Version Sync
+- **No-Op Clipboard Guard (`win_input.py`, `server.py`):** When the hotkey is pressed with no text selected (`Ctrl+C` does not change the clipboard), `capture_selected_text()` now returns `(None, None)` so the existing clipboard—including password-manager entries and their auto-clear timers—is left completely untouched.
+- **Privacy Flag Preservation (`win_input.py`, `server.py`):** Added `ClipboardSnapshot` to detect and preserve Windows clipboard privacy formats (`ExcludeClipboardContentFromMonitorProcessing`, `CanIncludeInClipboardHistory = 0`, `CanUploadToCloudClipboard = 0`) when restoring previous clipboard contents after a translation.
+- **README Version Sync (`bump_version.py`):** Extended `bump_version.py` to automatically keep the `README.md` title version in sync on every version bump/sync.
+
 ## [v1.6] – 2026-12-01
 ### Updater Resilience & Static Asset Cache Fix
 - **Updater DNS & Network Retries (`updater.py`):** Added `_urlopen_with_retry()` with automatic backoff for transient DNS/network errors (such as `[Errno 11002] getaddrinfo failed`) during release checks and asset downloads, plus `_format_network_error()` for clear user-facing messages.

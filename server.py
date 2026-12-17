@@ -45,7 +45,7 @@ from win_input import (
     set_clipboard_text,
 )
 
-APP_VERSION = "1.6"
+APP_VERSION = "1.7"
 APP_TITLE = f"thomo.ART tA-Translator v{APP_VERSION}"
 MUTEX_NAME = "Local\\tA-Translator-SingleInstance"
 
@@ -195,8 +195,12 @@ class TranslatorApp:
             cur_x, cur_y = get_cursor_pos()
             selected_text, prev_clip = capture_selected_text()
             if not selected_text or not selected_text.strip():
-                if self.config.get("restore_clipboard", True) and prev_clip is not None:
-                    set_clipboard_text(prev_clip)
+                if (
+                    self.config.get("restore_clipboard", True)
+                    and prev_clip is not None
+                    and prev_clip.text is not None
+                ):
+                    set_clipboard_text(prev_clip.text, sensitive=prev_clip.is_sensitive)
                 msg = (
                     "No text selected.\nPlease highlight the desired text first."
                     if ui_lang == "en"
@@ -233,8 +237,8 @@ class TranslatorApp:
             if result["mode"] == "replace":
                 paste_text(result["translated_text"], restore_clipboard=restore_val)
             else:
-                if restore_val is not None:
-                    set_clipboard_text(restore_val)
+                if restore_val is not None and restore_val.text is not None:
+                    set_clipboard_text(restore_val.text, sensitive=restore_val.is_sensitive)
                 self.popup.show(
                     result["translated_text"],
                     source_lang=result["source_lang"],

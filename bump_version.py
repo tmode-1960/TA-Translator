@@ -19,6 +19,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 VERSION_FILE = os.path.join(BASE_DIR, "version.txt")
 SERVER_FILE = os.path.join(BASE_DIR, "server.py")
 HTML_FILE = os.path.join(BASE_DIR, "web", "index.html")
+README_FILE = os.path.join(BASE_DIR, "README.md")
 
 
 def read_version() -> str:
@@ -75,10 +76,27 @@ def update_html(ver: str) -> None:
         fh.write(content)
 
 
+def update_readme(ver: str) -> None:
+    if not os.path.isfile(README_FILE):
+        return
+    with open(README_FILE, "r", encoding="utf-8") as fh:
+        content = fh.read()
+    content = re.sub(
+        r"^# thomo\.ART tA-Translator \(v[^)]*\)",
+        f"# thomo.ART tA-Translator (v{ver})",
+        content,
+        count=1,
+        flags=re.MULTILINE,
+    )
+    with open(README_FILE, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(content)
+
+
 def sync_all(ver: str) -> None:
     write_version(ver)
     update_server_py(ver)
     update_html(ver)
+    update_readme(ver)
     print(f"Version synchronisiert auf v{ver}")
 
 
